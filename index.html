@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMIRATES BOT - Career Mentorship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Indie+Flower&family=Schoolbell&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Warm classroom palette inspired by Ghibli */
+            --warm-wood: #D4A574;
+            --paper-beige: #F5EFE6;
+            --chalk-white: #FFFEF7;
+            --blackboard-green: #3D5A4C;
+            --sunset-amber: #F4A460;
+            --gentle-coral: #FF9B85;
+            --sky-wash: #B8D8E8;
+            --ink-blue: #2C4251;
+            --tea-green: #C8DFC5;
+            --book-brown: #8B7355;
+            --pencil-yellow: #FFE48C;
+            --eraser-pink: #FFB3BA;
+            
+            --shadow-warm: 0 8px 24px rgba(139, 115, 85, 0.15);
+            --shadow-deep: 0 16px 48px rgba(61, 90, 76, 0.2);
+            --glow-warm: 0 0 40px rgba(255, 228, 140, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFE8CC 0%, #FFF4E0 50%, #E8D5C4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating paper planes */
+        .paper-plane {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0;
+            animation: plane-fly 20s infinite linear;
+            pointer-events: none;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+            z-index: 0;
+        }
+
+        @keyframes plane-fly {
+            0% {
+                transform: translate(-100px, 100vh) rotate(-20deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.4;
+            }
+            95% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translate(100vw, -100px) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating books background */
+        .floating-book {
+            position: absolute;
+            font-size: 32px;
+            animation: book-float 15s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0.15;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+            z-index: 0;
+        }
+
+        @keyframes book-float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(8deg);
+            }
+        }
+
+        /* Book animations with different delays */
+        .floating-book.book-1 { animation-delay: 0s; }
+        .floating-book.book-2 { animation-delay: 2s; }
+        .floating-book.book-3 { animation-delay: 4s; }
+        .floating-book.book-4 { animation-delay: 6s; }
+        .floating-book.book-5 { animation-delay: 8s; }
+        .floating-book.book-6 { animation-delay: 10s; }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            height: 90vh;
+            background: var(--paper-beige);
+            border-radius: 20px;
+            box-shadow: var(--shadow-deep);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 5px solid var(--warm-wood);
+            position: relative;
+            z-index: 1;
+            background-image: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 30px,
+                    rgba(212, 165, 116, 0.05) 30px,
+                    rgba(212, 165, 116, 0.05) 31px
+                );
+        }
+
+        /* Header - Optimized size */
+        .header {
+            padding: 16px 24px;
+            background: linear-gradient(135deg, var(--blackboard-green) 0%, #2C4251 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--warm-wood);
+            min-height: 90px;
+            z-index: 2;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .teacher-avatar-container {
+            position: relative;
+            animation: gentle-bob 4s ease-in-out infinite;
+        }
+
+        @keyframes gentle-bob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .teacher-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--sunset-amber) 0%, var(--gentle-coral) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            border: 3px solid var(--chalk-white);
+            box-shadow: 
+                var(--shadow-warm),
+                inset 0 -6px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Glasses on teacher */
+        .teacher-avatar::before {
+            content: '👓';
+            position: absolute;
+            font-size: 20px;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.8;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--chalk-white);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            margin-bottom: 4px;
+            font-family: 'Schoolbell', cursive;
+            letter-spacing: 0.5px;
+        }
+
+        .header-text p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .class-badge {
+            background: var(--chalk-white);
+            padding: 6px 12px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blackboard-green);
+            box-shadow: var(--shadow-warm);
+            border: 2px solid var(--warm-wood);
+            font-family: 'Indie Flower', cursive;
+        }
+
+        .attendance-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: attendance-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes attendance-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
+            }
+        }
+
+        /* Chat Area - Optimized for visibility */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--paper-beige);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 10px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--warm-wood);
+            border-radius: 10px;
+            border: 2px solid var(--paper-beige);
+        }
+
+        /* Welcome Screen */
+        .welcome-classroom {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 20px 0;
+            animation: classroom-enter 1s ease-out;
+        }
+
+        @keyframes classroom-enter {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .blackboard-illustration {
+            background: var(--blackboard-green);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-warm);
+            border: 5px solid var(--warm-wood);
+            position: relative;
+        }
+
+        .teacher-student-scene {
+            font-size: 60px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+        }
+
+        .teacher-char {
+            animation: teacher-wave 2s ease-in-out infinite;
+        }
+
+        @keyframes teacher-wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+
+        .student-char {
+            animation: student-nod 3s ease-in-out infinite;
+        }
+
+        @keyframes student-nod {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .chalk-text {
+            color: var(--chalk-white);
+            font-size: 22px;
+            font-weight: 800;
+            font-family: 'Schoolbell', cursive;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            line-height: 1.4;
+        }
+
+        .welcome-message {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-warm);
+            border: 3px solid var(--warm-wood);
+            margin-bottom: 24px;
+        }
+
+        .welcome-message h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--ink-blue);
+            margin-bottom: 10px;
+            font-family: 'Indie Flower', cursive;
+        }
+
+        .welcome-message p {
+            font-size: 15px;
+            color: var(--book-brown);
+            line-height: 1.6;
+        }
+
+        .lesson-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            border: 3px solid var(--tea-green);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--shadow-warm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-deep);
+            border-color: var(--warm-wood);
+        }
+
+        .lesson-card .subject-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .lesson-card .subject-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink-blue);
+            font-family: 'Indie Flower', cursive;
+        }
+
+        /* Message Cards */
+        .message-card {
+            max-width: 85%;
+            margin-bottom: 16px;
+            animation: note-appear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes note-appear {
+            from {
+                opacity: 0;
+                transform: translateX(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .message-card.student {
+            margin-left: auto;
+            animation-name: note-appear-student;
+        }
+
+        @keyframes note-appear-student {
+            from {
+                opacity: 0;
+                transform: translateX(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .note-paper {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-warm);
+            position: relative;
+            border-left: 3px solid var(--pencil-yellow);
+        }
+
+        .message-card.student .note-paper {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFE8CC 100%);
+            border-left: 3px solid var(--eraser-pink);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .message-portrait {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 3px solid var(--warm-wood);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .message-card:not(.student) .message-portrait {
+            background: linear-gradient(135deg, var(--sunset-amber) 0%, var(--gentle-coral) 100%);
+        }
+
+        .message-card.student .message-portrait {
+            background: linear-gradient(135deg, var(--sky-wash) 0%, var(--tea-green) 100%);
+        }
+
+        .sender-label {
+            font-weight: 800;
+            font-size: 15px;
+            font-family: 'Indie Flower', cursive;
+            color: var(--ink-blue);
+        }
+
+        .message-timestamp {
+            margin-left: auto;
+            font-size: 12px;
+            opacity: 0.6;
+            font-weight: 600;
+        }
+
+        .message-body {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--book-brown);
+            font-weight: 500;
+        }
+
+        .message-body strong {
+            font-weight: 800;
+            color: var(--ink-blue);
+            background: linear-gradient(135deg, var(--pencil-yellow) 0%, transparent 100%);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        /* Typing Indicator */
+        .typing-card {
+            max-width: 140px;
+            margin-bottom: 16px;
+            z-index: 1;
+        }
+
+        .typing-paper {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-warm);
+            border-left: 3px solid var(--pencil-yellow);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .pencil-mark {
+            width: 12px;
+            height: 12px;
+            background: var(--pencil-yellow);
+            border-radius: 50%;
+            animation: pencil-write 1.4s infinite;
+        }
+
+        .pencil-mark:nth-child(2) { animation-delay: 0.2s; }
+        .pencil-mark:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pencil-write {
+            0%, 80%, 100% {
+                transform: scale(0.6);
+                opacity: 0.4;
+                background: var(--pencil-yellow);
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+                background: var(--sunset-amber);
+            }
+        }
+
+        /* Input Area */
+        .input-container {
+            padding: 16px 20px;
+            background: linear-gradient(180deg, var(--paper-beige) 0%, var(--warm-wood) 100%);
+            border-top: 4px solid var(--warm-wood);
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            background: white;
+            border-radius: 16px;
+            padding: 10px 10px 10px 16px;
+            border: 3px solid var(--warm-wood);
+            box-shadow: var(--shadow-warm);
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--blackboard-green);
+            box-shadow: var(--shadow-deep);
+            transform: translateY(-2px);
+        }
+
+        #chatInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            font-family: 'Nunito', sans-serif;
+            resize: none;
+            max-height: 100px;
+            background: transparent;
+            color: var(--ink-blue);
+            line-height: 1.5;
+            font-weight: 500;
+            min-height: 40px;
+        }
+
+        #chatInput::placeholder {
+            color: var(--book-brown);
+            opacity: 0.5;
+        }
+
+        #sendButton {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--blackboard-green) 0%, var(--ink-blue) 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--shadow-warm);
+            flex-shrink: 0;
+        }
+
+        #sendButton:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-deep);
+        }
+
+        #sendButton:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        #sendButton:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        #sendButton svg {
+            width: 20px;
+            height: 20px;
+            stroke: white;
+            stroke-width: 2.5;
+        }
+
+        /* Error Notification */
+        .error-notification {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFD0D0 100%);
+            border: 3px solid #D64545;
+            color: #8B2020;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 0 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            animation: slip-shake 0.5s ease-in-out;
+            box-shadow: var(--shadow-warm);
+            font-size: 14px;
+            z-index: 1;
+        }
+
+        @keyframes slip-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .retry-button {
+            margin-left: auto;
+            padding: 6px 12px;
+            background: white;
+            color: #8B2020;
+            border: 2px solid #8B2020;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Indie Flower', cursive;
+            font-size: 13px;
+        }
+
+        .retry-button:hover {
+            background: #8B2020;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Empty State */
+        .empty-chat {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--book-brown);
+            font-style: italic;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                height: 95vh;
+                max-width: 95%;
+            }
+
+            .header {
+                padding: 12px 16px;
+                min-height: 70px;
+            }
+
+            .header-content {
+                gap: 12px;
+            }
+
+            .teacher-avatar {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+            }
+
+            .header-text h1 {
+                font-size: 18px;
+            }
+
+            .header-text p {
+                font-size: 12px;
+            }
+
+            .chat-container {
+                padding: 16px;
+            }
+
+            .message-card {
+                max-width: 90%;
+            }
+
+            .chalk-text {
+                font-size: 18px;
+            }
+
+            .lesson-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .input-container {
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                height: 100vh;
+                border-radius: 16px;
+            }
+
+            .lesson-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .message-card {
+                max-width: 95%;
+            }
+
+            .note-paper {
+                padding: 12px 16px;
+            }
+
+            .message-body {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating paper planes -->
+    <div class="paper-plane" style="left: 10%; animation-delay: 0s;">✈️</div>
+    <div class="paper-plane" style="left: 40%; animation-delay: 7s;">✈️</div>
+    <div class="paper-plane" style="left: 70%; animation-delay: 14s;">✈️</div>
+
+    <!-- Floating books in background -->
+    <div class="floating-book book-1" style="top: 10%; left: 5%;">📚</div>
+    <div class="floating-book book-2" style="top: 25%; right: 8%;">📖</div>
+    <div class="floating-book book-3" style="top: 45%; left: 3%;">📓</div>
+    <div class="floating-book book-4" style="top: 60%; right: 5%;">📕</div>
+    <div class="floating-book book-5" style="top: 75%; left: 10%;">📘</div>
+    <div class="floating-book book-6" style="top: 85%; right: 12%;">📙</div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="teacher-avatar-container">
+                    <div class="teacher-avatar">
+                        👨‍🏫
+                    </div>
+                </div>
+                <div class="header-text">
+                    <h1>EMIRATES BOT</h1>
+                    <p>Where Dreams Take Shape and Futures Unfold</p>
+                </div>
+                <div class="class-badge" id="statusBadge">
+                    <div class="attendance-dot"></div>
+                    <span>Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-container" id="chatMessages">
+            <div class="welcome-classroom">
+                <div class="blackboard-illustration">
+                    <div class="teacher-student-scene">
+                        <div class="teacher-char">👨‍🏫</div>
+                        <div style="font-size: 40px;">📖</div>
+                        <div class="student-char">🧑‍🎓</div>
+                    </div>
+                    <div class="chalk-text">
+                        Career Discovery Class
+                    </div>
+                </div>
+
+                <div class="welcome-message">
+                    <h2>Welcome to My Classroom, Dear Student! 🌟</h2>
+                    <p>I'm EMIRATES BOT, your career mentor. Share your dreams, ask your questions, and let's discover your calling together. Every great achievement starts with a curious mind!</p>
+                </div>
+
+                <div class="lesson-cards">
+                    <div class="lesson-card" onclick="sensei.sendSuggestion('What are the best technology careers for the future?')">
+                        <span class="subject-icon">💻</span>
+                        <span class="subject-name">Technology</span>
+                    </div>
+                    <div class="lesson-card" onclick="sensei.sendSuggestion('Tell me about creative and artistic careers')">
+                        <span class="subject-icon">🎨</span>
+                        <span class="subject-name">Creative Arts</span>
+                    </div>
+                    <div class="lesson-card" onclick="sensei.sendSuggestion('I want to know about healthcare and medical careers')">
+                        <span class="subject-icon">⚕️</span>
+                        <span class="subject-name">Healthcare</span>
+                    </div>
+                    <div class="lesson-card" onclick="sensei.sendSuggestion('What business and management careers are available?')">
+                        <span class="subject-icon">📊</span>
+                        <span class="subject-name">Business</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <div class="input-wrapper">
+                <textarea id="chatInput" placeholder="Ask EMIRATES Bot about your career path..." rows="1"></textarea>
+                <button id="sendButton">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    class SenseiChat {
+        constructor() {
+            this.chatMessages = document.getElementById('chatMessages');
+            this.chatInput = document.getElementById('chatInput');
+            this.sendButton = document.getElementById('sendButton');
+            this.statusBadge = document.getElementById('statusBadge');
+            
+            this.sessionId = this.generateSessionId();
+            this.isLoading = false;
+            this.retryCount = 0;
+            this.maxRetries = 3;
+            this.lastMessage = '';
+            
+            // AWS Bedrock API Configuration
+            this.apiConfig = {
+                url: 'https://6op8l5o7v9.execute-api.eu-central-1.amazonaws.com/stage2/invoke1',
+                agentId: 'W4CPQ9I718',
+                agentAliasId: 'PI3U7UXO5R',
+                timeout: 30000
+            };
+            
+            this.setupEventListeners();
+        }
+        
+        generateSessionId() {
+            return `sensei_${Date.now()}_${Math.random().toString(36).substr(2, 11)}`;
+        }
+        
+        setupEventListeners() {
+            this.sendButton.addEventListener('click', () => this.sendMessage());
+            this.chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    this.sendMessage();
+                }
+            });
+            this.chatInput.addEventListener('input', () => {
+                this.autoResize();
+                this.updateButton();
+            });
+        }
+        
+        autoResize() {
+            this.chatInput.style.height = 'auto';
+            this.chatInput.style.height = Math.min(this.chatInput.scrollHeight, 100) + 'px';
+        }
+        
+        updateButton() {
+            this.sendButton.disabled = !this.chatInput.value.trim() || this.isLoading;
+        }
+        
+        updateStatus(status, type = 'ready') {
+            const badgeText = this.statusBadge.querySelector('span');
+            const dot = this.statusBadge.querySelector('.attendance-dot');
+            
+            badgeText.textContent = status;
+            
+            if (type === 'ready') {
+                dot.style.background = '#4ade80';
+            } else if (type === 'typing') {
+                dot.style.background = '#f59e0b';
+            } else if (type === 'error') {
+                dot.style.background = '#ef4444';
+            }
+        }
+        
+        getTime() {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        async sendMessage(isRetry = false) {
+            const message = this.chatInput.value.trim();
+            if (!message) return;
+            
+            this.lastMessage = message;
+            
+            if (!isRetry) {
+                this.addMessage(message, 'student');
+                this.chatInput.value = '';
+                this.autoResize();
+            }
+            
+            this.setLoading(true);
+            
+            try {
+                const response = await this.callBedrockAPI(message);
+                this.addMessage(response, 'sensei');
+                this.retryCount = 0;
+                this.updateStatus('Ready', 'ready');
+            } catch (error) {
+                console.error('Error:', error);
+                this.handleError(error);
+                this.retryCount++;
+            } finally {
+                this.setLoading(false);
+            }
+        }
+        
+        async callBedrockAPI(message) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), this.apiConfig.timeout);
+            
+            try {
+                const response = await fetch(this.apiConfig.url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        agentId: this.apiConfig.agentId,
+                        agentAliasId: this.apiConfig.agentAliasId,
+                        sessionId: this.sessionId,
+                        inputText: message
+                    }),
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeout);
+                
+                if (!response.ok) {
+                    throw new Error(`API Error ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Extract and return only the AI response
+                if (data.completion) {
+                    return data.completion;
+                } else if (data.response) {
+                    return data.response;
+                } else if (data.output) {
+                    return data.output;
+                } else if (data.message) {
+                    return data.message;
+                } else if (data.body) {
+                    // Parse if response is in body
+                    try {
+                        const parsedBody = JSON.parse(data.body);
+                        return parsedBody.completion || parsedBody.response || "I'm here to help with your career questions!";
+                    } catch {
+                        return data.body;
+                    }
+                } else {
+                    return JSON.stringify(data);
+                }
+                
+            } catch (error) {
+                clearTimeout(timeout);
+                if (error.name === 'AbortError') {
+                    throw new Error('Request timed out. Please try again.');
+                }
+                throw error;
+            }
+        }
+        
+        addMessage(content, sender) {
+            const card = document.createElement('div');
+            card.className = `message-card ${sender}`;
+            
+            const paper = document.createElement('div');
+            paper.className = 'note-paper';
+            
+            const header = document.createElement('div');
+            header.className = 'message-header';
+            header.innerHTML = `
+                <div class="message-portrait">${sender === 'student' ? '🧑‍🎓' : '👨‍🏫'}</div>
+                <div class="sender-label">${sender === 'student' ? 'Student' : 'EMIRATES BOT'}</div>
+                <div class="message-timestamp">${this.getTime()}</div>
+            `;
+            
+            const body = document.createElement('div');
+            body.className = 'message-body';
+            body.innerHTML = this.formatMessage(content);
+            
+            paper.appendChild(header);
+            paper.appendChild(body);
+            card.appendChild(paper);
+            this.chatMessages.appendChild(card);
+            
+            this.scrollToBottom();
+        }
+        
+        formatMessage(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+        }
+        
+        setLoading(loading) {
+            this.isLoading = loading;
+            if (loading) {
+                this.updateStatus('Thinking...', 'typing');
+                this.showTyping();
+            } else {
+                this.updateStatus('Ready', 'ready');
+                this.hideTyping();
+            }
+            this.updateButton();
+            this.chatInput.disabled = loading;
+        }
+        
+        showTyping() {
+            const card = document.createElement('div');
+            card.className = 'typing-card';
+            card.id = 'typing';
+            card.innerHTML = `
+                <div class="typing-paper">
+                    <div class="pencil-mark"></div>
+                    <div class="pencil-mark"></div>
+                    <div class="pencil-mark"></div>
+                </div>
+            `;
+            this.chatMessages.appendChild(card);
+            this.scrollToBottom();
+        }
+        
+        hideTyping() {
+            const typing = document.getElementById('typing');
+            if (typing) typing.remove();
+        }
+        
+        handleError(error) {
+            this.showError('Connection issue. Please try again.', this.retryCount < this.maxRetries);
+            this.updateStatus('Issue', 'error');
+        }
+        
+        showError(message, showRetry) {
+            const error = document.createElement('div');
+            error.className = 'error-notification';
+            error.innerHTML = `
+                <span>⚠️ ${message}</span>
+                ${showRetry ? '<button class="retry-button" onclick="sensei.retryLastMessage()">Retry</button>' : ''}
+            `;
+            this.chatMessages.appendChild(error);
+            this.scrollToBottom();
+            setTimeout(() => error.remove(), 5000);
+        }
+        
+        retryLastMessage() {
+            if (this.lastMessage && this.retryCount < this.maxRetries) {
+                this.sendMessage(true);
+            }
+        }
+        
+        scrollToBottom() {
+            setTimeout(() => {
+                this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+            }, 100);
+        }
+    }
+
+    // Initialize the chatbot
+    document.addEventListener('DOMContentLoaded', () => {
+        window.sensei = new SenseiChat();
+    });
+</script>
+</body>
+</html>
